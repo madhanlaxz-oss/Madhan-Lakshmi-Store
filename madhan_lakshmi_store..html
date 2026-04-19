@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Madhan Lakshmi Store</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#131921;--primary-dark:#0f172a;--accent:#3b82f6;--accent-light:#60a5fa;--secondary:#f59e0b;--secondary-light:#fbbf24;--bg:#ffffff;--bg-gray:#f8fafc;--text:#1e293b;--text-light:#64748b;--border:#e2e8f0;--success:#10b981;--whatsapp:#25d366;--shadow:0 1px 3px rgba(0,0,0,0.1),0 1px 2px rgba(0,0,0,0.06);--shadow-lg:0 10px 25px rgba(0,0,0,0.1),0 4px 6px rgba(0,0,0,0.05);--radius:8px;--radius-lg:12px;}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Poppins',sans-serif;background:var(--bg);color:var(--text);animation:fadeIn 0.8s ease-out;}
+
+@keyframes fadeIn{
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes slideInLeft{
+  from{opacity:0;transform:translateX(-30px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes slideInRight{
+  from{opacity:0;transform:translateX(30px);}
+  to{opacity:1;transform:translateX(0);}
+}
+
+@keyframes bounce{
+  0%,20%,50%,80%,100%{transform:translateY(0);}
+  40%{transform:translateY(-10px);}
+  60%{transform:translateY(-5px);}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.05);}
+  100%{transform:scale(1);}
+}
+
+@keyframes slideInDown{
+  from{opacity:0;transform:translateY(-30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes slideInUp{
+  from{opacity:0;transform:translateY(30px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+@keyframes typing{
+  from{width:0;}
+  to{width:100%;}
+}
+
+@keyframes blink{
+  0%,50%{border-color:var(--accent);}
+  51%,100%{border-color:transparent;}
+}
+
+@keyframes colorWave{
+  0%,100%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+}
+
+@keyframes heroTitle{
+  0%{opacity:0;transform:scale(0.5) translateY(-20px);}
+  50%{opacity:1;transform:scale(1.1) translateY(0px);}
+  100%{opacity:1;transform:scale(1) translateY(0px);}
+}
+.banner{background:linear-gradient(90deg,var(--accent) 0%,var(--accent-light) 100%);text-align:center;padding:12px;font-weight:500;font-size:0.85rem;color:white;letter-spacing:0.3px;box-shadow:var(--shadow);}
+header{background:var(--primary);color:white;padding:0 1rem;position:sticky;top:0;z-index:100;box-shadow:var(--shadow-lg);backdrop-filter:blur(10px);}
+.header-top{display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:10px 0;max-width:1200px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;flex:1;}
+.logo-icon{width:60px;height:60px;background-image:url('IMG_20260310_220558.png');background-size:cover;background-position:center;background-repeat:no-repeat;border-radius:var(--radius);flex-shrink:0;transition:all 0.3s ease;box-shadow:var(--shadow);}
+.logo-text h1{font-family:'Poppins',sans-serif;font-size:1.2rem;font-weight:700;color:white;line-height:1.2;}
+.logo-text span{font-size:0.7rem;color:var(--accent-light);letter-spacing:0.5px;text-transform:uppercase;font-weight:500;}
+.cart-btn{background:var(--accent);color:white;border:none;border-radius:var(--radius);padding:10px 18px;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;display:flex;align-items:center;gap:8px;transition:all 0.3s ease;box-shadow:var(--shadow);margin-left:auto;}
+.cart-btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:var(--shadow-lg);}
+.cart-count{background:var(--secondary);color:white;border-radius:50%;width:18px;height:18px;font-size:0.7rem;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);}
+.search-bar{background:var(--bg-gray);padding:12px 0;border-bottom:1px solid var(--border);}
+.search-inner{max-width:1200px;margin:0 auto;padding:0 1rem;display:flex;gap:12px;}
+.search-inner input{flex:1;border:1px solid var(--border);border-radius:var(--radius-lg);padding:12px 16px;font-family:'Poppins',sans-serif;font-size:0.9rem;background:var(--bg);outline:none;transition:all 0.3s ease;}
+.search-inner button{background:var(--accent);color:white;border:none;border-radius:var(--radius-lg);padding:12px 20px;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.9rem;cursor:pointer;white-space:nowrap;transition:all 0.3s ease;box-shadow:var(--shadow);}
+.search-inner button:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:var(--shadow-lg);}
+.hero{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);color:white;padding:60px 1rem;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 70% 50%,rgba(59,130,246,0.1) 0%,transparent 60%);}
+.hero-content{position:relative;max-width:600px;margin:0 auto;text-align:center;}
+.hero h2{font-family:'Poppins',sans-serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;margin-bottom:16px;color:transparent;background:linear-gradient(90deg,#ff6b6b,#4ecdc4,#45b7d1,#96ceb4,#ffeaa7,#ff6b6b);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;animation:heroTitle 2s ease-out,colorWave 4s ease-in-out infinite;}
+.hero p{color:var(--text-light);font-size:1.1rem;margin-bottom:24px;font-weight:400;}
+.hero-badge{display:inline-block;background:var(--accent);color:white;padding:8px 24px;border-radius:var(--radius-lg);font-weight:600;font-size:0.9rem;}
+.section{max-width:1200px;margin:0 auto;padding:24px 1rem;animation:fadeIn 1.5s ease-out;}
+.section-title{font-family:'Poppins',sans-serif;font-size:1.6rem;font-weight:600;color:var(--text);margin-bottom:20px;display:flex;align-items:center;gap:12px;}
+.section-title::after{content:'';flex:1;height:2px;background:var(--border);}
+.categories{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;}
+.categories::-webkit-scrollbar{display:none;}
+.cat-btn{background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:10px 20px;font-family:'Poppins',sans-serif;font-size:0.9rem;cursor:pointer;white-space:nowrap;transition:all 0.3s ease;font-weight:500;color:var(--text);}
+.cat-btn:nth-child(2){animation-delay:0.1s;}
+.cat-btn:nth-child(3){animation-delay:0.2s;}
+.cat-btn:nth-child(4){animation-delay:0.3s;}
+.cat-btn:hover,.cat-btn.active{background:var(--accent);color:white;border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow-lg);}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;}
+.product-card{background:var(--bg);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border);transition:all 0.3s ease;animation:fadeIn 0.8s ease-out backwards;}
+.product-card:hover{transform:translateY(-4px) scale(1.02);box-shadow:var(--shadow-lg);border-color:var(--accent);}
+
+/* IMAGE AREA */
+.prod-img-wrap{position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:var(--bg-gray);}
+.prod-img-wrap img.prod-photo{width:100%;height:100%;object-fit:cover;display:block;}
+.prod-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;}
+.prod-placeholder .big-emoji{font-size:3.2rem;}
+.prod-placeholder .hint{font-size:0.62rem;color:var(--muted);text-align:center;padding:0 6px;}
+.upload-hover{position:absolute;inset:0;background:rgba(0,0,0,0.5);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;transition:opacity 0.2s;cursor:pointer;}
+.prod-img-wrap:hover .upload-hover{opacity:1;}
+.upload-hover .cam{font-size:1.8rem;}
+.upload-hover .cam-txt{color:white;font-size:0.72rem;font-weight:600;}
+.hidden-input{display:none;}
+
+.product-body{padding:10px 12px 12px;}
+.product-name{font-weight:600;font-size:0.9rem;margin-bottom:6px;line-height:1.3;color:var(--text);}
+.product-unit{font-size:0.8rem;color:var(--text-light);margin-bottom:8px;}
+.price-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;flex-wrap:wrap;}
+.price-sale{font-size:1.1rem;font-weight:700;color:var(--text);}
+.price-mrp{font-size:0.8rem;color:var(--text-light);text-decoration:line-through;}
+.disc-badge{background:var(--success);color:white;font-size:0.7rem;font-weight:600;padding:3px 8px;border-radius:var(--radius);}
+.add-btn{width:100%;background:var(--accent);color:white;border:none;border-radius:var(--radius);padding:12px;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;transition:all 0.3s ease;}
+.add-btn:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:var(--shadow);}
+.qty-ctrl{display:flex;align-items:center;justify-content:space-between;gap:6px;}
+.qty-btn{background:var(--accent);color:white;border:none;border-radius:var(--radius);width:28px;height:28px;font-size:1rem;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;transition:all 0.3s ease;}
+.qty-btn:hover{background:var(--accent-light);}
+.qty-num{font-weight:700;font-size:0.9rem;min-width:20px;text-align:center;}
+
+/* CART */
+.cart-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:200;}
+.cart-overlay.open{display:block;}
+.cart-sidebar{position:fixed;right:0;top:0;bottom:0;width:min(380px,100vw);background:white;z-index:201;box-shadow:-4px 0 24px rgba(0,0,0,0.15);display:none;flex-direction:column;}
+.cart-sidebar.open{display:flex;}
+.cart-header{background:var(--primary);color:white;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;}
+.cart-header h3{font-size:1rem;font-weight:600;}
+.close-btn{background:none;border:none;color:white;font-size:1.5rem;cursor:pointer;line-height:1;}
+.cart-items{flex:1;overflow-y:auto;padding:12px;}
+.cart-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.ci-thumb{width:44px;height:44px;border-radius:8px;overflow:hidden;background:#f5efe8;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;}
+.ci-thumb img{width:100%;height:100%;object-fit:cover;}
+.ci-info{flex:1;min-width:0;}
+.ci-name{font-weight:600;font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ci-price{font-size:0.78rem;color:var(--primary);font-weight:600;}
+.ci-qty{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.cart-footer{padding:16px;border-top:2px solid var(--border);}
+.cart-total{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;}
+.cart-total span:first-child{font-weight:600;font-size:0.95rem;}
+.cart-total span:last-child{font-size:1.2rem;font-weight:700;color:var(--primary);}
+.wa-btn{width:100%;background:var(--whatsapp);color:white;border:none;border-radius:12px;padding:14px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:background 0.2s;box-shadow:0 4px 14px rgba(37,211,102,0.35);}
+.wa-btn:hover{background:#1db954;}
+.empty-cart{text-align:center;padding:40px 20px;color:var(--muted);}
+.empty-cart .icon{font-size:3rem;margin-bottom:10px;}
+
+/* TOAST */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:10px 22px;border-radius:25px;font-weight:600;font-size:0.85rem;z-index:999;display:none;white-space:nowrap;}
+
+/* ADMIN */
+.admin-btn{position:fixed;bottom:20px;right:20px;background:var(--gold);color:#1a1a1a;border:none;border-radius:50%;width:52px;height:52px;font-size:1.3rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,0.2);z-index:150;display:flex;align-items:center;justify-content:center;}
+.admin-panel{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:300;}
+.admin-panel.open{display:flex;align-items:center;justify-content:center;padding:1rem;}
+.admin-box{background:white;border-radius:var(--radius);width:min(520px,100%);max-height:88vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.3);}
+.admin-header{background:var(--primary);color:white;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-radius:var(--radius) var(--radius) 0 0;position:sticky;top:0;z-index:2;}
+.admin-header h3{font-size:0.95rem;font-weight:600;}
+.admin-body{padding:16px;}
+.a-row{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--border);align-items:flex-start;}
+
+/* ADMIN IMAGE BOX */
+.a-img-box{width:70px;height:70px;border-radius:10px;background:#f5efe8;border:2px dashed var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;overflow:hidden;position:relative;transition:border-color 0.2s;}
+.a-img-box:hover{border-color:var(--primary);}
+.a-img-box img{width:100%;height:100%;object-fit:cover;display:block;}
+.a-img-box .a-emoji{font-size:1.8rem;}
+.a-img-box .a-lbl{font-size:0.56rem;color:var(--muted);text-align:center;margin-top:2px;padding:0 3px;}
+.a-img-box input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;}
+
+.a-fields{flex:1;min-width:0;}
+.a-fields input,.a-fields select{width:100%;border:1px solid var(--border);border-radius:8px;padding:6px 10px;font-family:'Poppins',sans-serif;font-size:0.8rem;margin-bottom:6px;outline:none;}
+.a-fields input:focus,.a-fields select:focus{border-color:var(--primary);}
+.fl{font-size:0.7rem;color:var(--muted);display:block;margin-bottom:3px;}
+.p-pair{display:flex;gap:6px;}
+.p-pair input{margin-bottom:0!important;}
+.del-btn{background:none;border:none;color:#cc0000;font-size:1rem;cursor:pointer;padding:4px;margin-top:2px;}
+.a-save-btn{width:100%;margin-top:14px;background:var(--primary);color:white;border:none;border-radius:10px;padding:12px;font-family:'Poppins',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;}
+.a-add-btn{width:100%;margin-top:10px;background:white;color:var(--primary);border:2px solid var(--primary);border-radius:10px;padding:10px;font-family:'Poppins',sans-serif;font-weight:600;font-size:0.85rem;cursor:pointer;}
+
+footer{background:#1a1a1a;color:#ccc;text-align:center;padding:24px 1rem;font-size:0.8rem;margin-top:40px;}
+footer strong{color:var(--gold);}
+.footer-wa{display:inline-flex;align-items:center;gap:6px;background:var(--whatsapp);color:white;padding:8px 18px;border-radius:25px;text-decoration:none;font-weight:600;margin:10px 0;font-size:0.85rem;}
+@media(max-width:480px){.products-grid{grid-template-columns:repeat(2,1fr);gap:10px;}.logo-text span{display:none;}}
+</style>
+</head>
+<body>
+
+<div class="banner">🎉 Order on WhatsApp! +91 63843 14350 — Fast Delivery!</div>
+
+<header>
+  <div class="header-top">
+    <a class="logo" href="#">
+      <div class="logo-icon"></div>
+      <div class="logo-text">
+        <h1>Madhan Lakshmi Store</h1>
+        <span>Girls & Boys Accessories & Electronics</span>
+      </div>
+    </a>
+    <button class="cart-btn" onclick="openCart()">
+      🛒 Cart <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-content">
+    <h2>Madhan Lakshmi Store</h2>
+    <p>Girls & Boys accessories, electronics & more — order via WhatsApp!</p>
+    <span class="hero-badge">📱 +91 63843 14350</span>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Categories</div>
+  <div class="categories" id="catRow">
+    <button class="cat-btn active" onclick="filterCat('all',this)">All Products</button>
+    <button class="cat-btn" onclick="filterCat('girls',this)">👧 Girls Products</button>
+    <button class="cat-btn" onclick="filterCat('boys',this)">👦 Boys Products</button>
+    <button class="cat-btn" onclick="filterCat('electronics',this)">📱 Electronics</button>
+  </div>
+</div>
+
+<div class="search-bar">
+  <div class="search-inner">
+    <input type="text" id="searchInput" placeholder="Search products, names, units..." oninput="doSearch()">
+    <button onclick="doSearch()">Search</button>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-title">Our Products</div>
+  <div class="products-grid" id="grid"></div>
+</div>
+
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="close-btn" onclick="closeCart()">×</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+<button class="admin-btn" onclick="checkAdminPassword()" title="Admin Panel">⚙️</button>
+<button class="admin-btn" onclick="checkSettingsPassword()" title="Settings" style="bottom:80px;background:var(--gold);color:#1a1a1a;">🔧</button>
+
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-box">
+    <div class="admin-header">
+      <h3>⚙️ Admin — Photos, Names & Prices</h3>
+      <button class="close-btn" onclick="closeAdmin()">×</button>
+    </div>
+    <div class="admin-body" id="adminBody"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>Madhan Lakshmi Store</strong><br>
+  Girls & Boys Accessories & Electronics — Always at Best Prices<br>
+  <a class="footer-wa" href="https://wa.me/916384314350" target="_blank">
+    <svg viewBox="0 0 24 24" fill="white" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.79.467 3.472 1.28 4.934L2 22l5.233-1.263A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.182c-1.66 0-3.215-.446-4.547-1.222l-.326-.194-3.107.75.782-2.994-.212-.341A8.17 8.17 0 013.818 12c0-4.51 3.672-8.182 8.182-8.182 4.51 0 8.182 3.672 8.182 8.182 0 4.51-3.672 8.182-8.182 8.182z"/></svg>
+    WhatsApp: +91 63843 14350
+  </a><br>
+  <small>📅 2024 Madhan Lakshmi Store. All rights reserved.</small>
+</footer>
+
+<script>
+var products=[
+  {id:1,name:'Hair Clips Set',unit:'12 pcs',emoji:'🎀',cat:'girls',sale:85,mrp:110,img:''},
+  {id:2,name:'Hair Bands',unit:'6 pcs',emoji:'👑',cat:'girls',sale:65,mrp:85,img:''},
+  {id:3,name:'Bangles Set',unit:'1 set',emoji:'⭕',cat:'girls',sale:120,mrp:150,img:''},
+  {id:4,name:'Earrings',unit:'1 pair',emoji:'�',cat:'girls',sale:95,mrp:125,img:''},
+  {id:5,name:'Necklace Set',unit:'1 set',emoji:'📿',cat:'girls',sale:150,mrp:200,img:''},
+  {id:6,name:'Makeup Kit',unit:'1 kit',emoji:'�',cat:'girls',sale:220,mrp:280,img:''},
+  {id:7,name:'Toy Car Set',unit:'5 pcs',emoji:'🚗',cat:'boys',sale:150,mrp:200,img:''},
+  {id:8,name:'Action Figure',unit:'1 pc',emoji:'🦸',cat:'boys',sale:180,mrp:250,img:''},
+  {id:9,name:'Sports Ball',unit:'1 pc',emoji:'⚽',cat:'boys',sale:120,mrp:160,img:''},
+  {id:10,name:'Robot Toy',unit:'1 pc',emoji:'🤖',cat:'boys',sale:250,mrp:320,img:''},
+  {id:11,name:'Watch for Boys',unit:'1 pc',emoji:'⌚',cat:'boys',sale:350,mrp:450,img:''},
+  {id:12,name:'Backpack',unit:'1 pc',emoji:'🎒',cat:'boys',sale:280,mrp:350,img:''},
+  {id:13,name:'Mobile Phone',unit:'1 pc',emoji:'📱',cat:'electronics',sale:8999,mrp:10999,img:''},
+  {id:14,name:'Earphones',unit:'1 pair',emoji:'🎧',cat:'electronics',sale:299,mrp:399,img:''},
+  {id:15,name:'Power Bank',unit:'10000 mAh',emoji:'🔋',cat:'electronics',sale:499,mrp:699,img:''},
+  {id:16,name:'USB Cable',unit:'1 pc',emoji:'🔌',cat:'electronics',sale:89,mrp:129,img:''},
+  {id:17,name:'Smart Watch',unit:'1 pc',emoji:'⌚',cat:'electronics',sale:1999,mrp:2499,img:''},
+  {id:18,name:'Bluetooth Speaker',unit:'1 pc',emoji:'🔊',cat:'electronics',sale:799,mrp:999,img:''},
+];
+var cart={};
+var curCat='all';
+var srch='';
+var nextId=200;
+
+var catList=[
+  {v:'girls',l:'👧 Girls Products'},
+  {v:'boys',l:'� Boys Products'},
+  {v:'electronics',l:'📱 Electronics'}
+];
+
+function disc(s,m){return m>s?Math.round((m-s)/m*100):0;}
+
+function render(){
+  var list=products.filter(function(p){
+    var searchTerm = srch.toLowerCase().trim();
+    if(searchTerm === '') return (curCat==='all'||p.cat===curCat);
+    
+    var matchesSearch = 
+      p.name.toLowerCase().includes(searchTerm) ||
+      p.unit.toLowerCase().includes(searchTerm) ||
+      p.cat.toLowerCase().includes(searchTerm);
+    
+    return (curCat==='all'||p.cat===curCat) && matchesSearch;
+  });
+  var g=document.getElementById('grid');
+  if(!list.length){g.innerHTML='<p style="color:var(--muted);grid-column:1/-1;padding:20px 0">No products found.</p>';return;}
+  g.innerHTML=list.map(function(p){
+    var d=disc(p.sale,p.mrp);
+    var qty=cart[p.id]?cart[p.id].qty:0;
+    var imgHtml=p.img
+      ?'<img class="prod-photo" src="'+p.img+'" alt="'+p.name+'">'
+      :'<div class="prod-placeholder"><div class="big-emoji">'+p.emoji+'</div></div>';
+    var btnHtml=qty===0
+      ?'<button class="add-btn" onclick="addCart('+p.id+')">+ Add to Cart</button>'
+      :'<div class="qty-ctrl"><button class="qty-btn" onclick="chgQty('+p.id+',-1)">−</button><span class="qty-num">'+qty+'</span><button class="qty-btn" onclick="chgQty('+p.id+',1)">+</button></div>';
+    return '<div class="product-card">'
+      +'<div class="prod-img-wrap">'
+      +imgHtml
+      +'</div>'
+      +'<div class="product-body">'
+      +'<div class="product-name">'+p.name+'</div>'
+      +'<div class="product-unit">'+p.unit+'</div>'
+      +'<div class="price-row"><span class="price-sale">₹'+p.sale+'</span>'
+      +(p.mrp>p.sale?'<span class="price-mrp">₹'+p.mrp+'</span>':'')
+      +(d>0?'<span class="disc-badge">'+d+'% OFF</span>':'')
+      +'</div>'+btnHtml
+      +'</div></div>';
+  }).join('');
+}
+
+function trigUpload(id){
+  var inp=document.getElementById('upl_'+id);
+  if(inp)inp.click();
+}
+
+function handleUpload(id,input){
+  if(!input.files||!input.files[0])return;
+  var r=new FileReader();
+  r.onload=function(e){
+    var p=products.find(function(x){return x.id===id;});
+    if(p)p.img=e.target.result;
+    render();
+    toast('📷 Photo updated for '+p.name+'!');
+  };
+  r.readAsDataURL(input.files[0]);
+}
+
+function filterCat(cat,btn){
+  curCat=cat;
+  document.querySelectorAll('.cat-btn').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  render();
+}
+function doSearch(){srch=document.getElementById('searchInput').value;render();}
+
+function addCart(id){
+  var p=products.find(function(x){return x.id===id;});
+  if(!p)return;
+  cart[id]=Object.assign({},p,{qty:1});
+  updCount();render();
+  toast('✅ '+p.name+' added to cart!');
+}
+function chgQty(id,d){
+  if(!cart[id])return;
+  cart[id].qty+=d;
+  if(cart[id].qty<=0)delete cart[id];
+  updCount();render();
+  if(document.getElementById('cartSidebar').classList.contains('open'))renderCart();
+}
+function updCount(){
+  var n=Object.values(cart).reduce(function(s,i){return s+i.qty;},0);
+  document.getElementById('cartCount').textContent=n;
+}
+
+function openCart(){
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+  renderCart();
+}
+function closeCart(){
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+}
+
+function renderCart(){
+  var items=Object.values(cart);
+  var id=document.getElementById('cartItems');
+  var fd=document.getElementById('cartFooter');
+  if(!items.length){
+    id.innerHTML='<div class="empty-cart"><div class="icon">🛒</div><p>Your cart is empty</p><p style="font-size:0.8rem;margin-top:6px">Browse products and add items</p></div>';
+    fd.innerHTML='';return;
+  }
+  id.innerHTML=items.map(function(it){
+    return '<div class="cart-item">'
+      +'<div class="ci-thumb">'+(it.img?'<img src="'+it.img+'" alt="'+it.name+'">':it.emoji)+'</div>'
+      +'<div class="ci-info"><div class="ci-name">'+it.name+' ('+it.unit+')</div>'
+      +'<div class="ci-price">₹'+it.sale+' × '+it.qty+' = ₹'+(it.sale*it.qty)+'</div></div>'
+      +'<div class="ci-qty"><button class="qty-btn" onclick="chgQty('+it.id+',-1)">−</button>'
+      +'<span class="qty-num">'+it.qty+'</span>'
+      +'<button class="qty-btn" onclick="chgQty('+it.id+',1)">+</button></div>'
+      +'</div>';
+  }).join('');
+  var total=items.reduce(function(s,i){return s+i.sale*i.qty;},0);
+  fd.innerHTML='<div class="cart-total"><span>Total Amount</span><span>₹'+total+'</span></div>'
+    +'<button class="wa-btn" onclick="placeOrder()">'
+    +'<svg viewBox="0 0 24 24" width="22" height="22" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.79.467 3.472 1.28 4.934L2 22l5.233-1.263A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.182c-1.66 0-3.215-.446-4.547-1.222l-.326-.194-3.107.75.782-2.994-.212-.341A8.17 8.17 0 013.818 12c0-4.51 3.672-8.182 8.182-8.182 4.51 0 8.182 3.672 8.182 8.182 0 4.51-3.672 8.182-8.182 8.182z"/></svg>'
+    +' Order via WhatsApp</button>';
+}
+
+function placeOrder(){
+  var items=Object.values(cart);
+  if(!items.length)return;
+  var total=items.reduce(function(s,i){return s+i.sale*i.qty;},0);
+  var msg='🛕 *Madhan Lakshmi Store — New Order*\n\n';
+  items.forEach(function(i){msg+='• '+i.name+' ('+i.unit+') × '+i.qty+' = ₹'+(i.sale*i.qty)+'\n';});
+  msg+='\n💰 *Total: ₹'+total+'*\n\n📦 Please confirm my order. Thank you!';
+  window.open('https://wa.me/916384314350?text='+encodeURIComponent(msg),'_blank');
+}
+
+function toast(msg){
+  var t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._timer);
+  t._timer=setTimeout(function(){t.style.display='none';},2400);
+}
+
+function checkAdminPassword(){
+  var password = prompt('Enter admin password:');
+  if(password === 'madhanlaxz'){
+    openAdmin();
+  } else if(password !== null){
+    toast('❌ Incorrect password!');
+  }
+}
+
+function checkSettingsPassword(){
+  var password = prompt('Enter admin password:');
+  if(password === 'madhanlaxz'){
+    customizeStore();
+  } else if(password !== null){
+    toast('❌ Incorrect password!');
+  }
+}
+
+/* ── ADMIN ── */
+function openAdmin(){
+  buildAdmin();
+  document.getElementById('adminPanel').classList.add('open');
+}
+function closeAdmin(){document.getElementById('adminPanel').classList.remove('open');}
+
+function buildAdmin(){
+  var b=document.getElementById('adminBody');
+  b.innerHTML='<div style="margin-bottom:20px;"><h4 style="margin-bottom:10px;color:var(--primary);">🏷️ Customize Categories</h4>'
+  +catList.map(function(c,i){
+    return '<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">'
+      +'<input type="text" id="catLabel_'+c.v+'" value="'+c.l+'" style="flex:1;border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:0.8rem;">'
+      +'<button onclick="updateCategoryLabel(\''+c.v+'\')" style="background:var(--gold);color:#1a1a1a;border:none;border-radius:6px;padding:6px 12px;font-size:0.75rem;cursor:pointer;">Save</button>'
+      +'</div>';
+  }).join('')
+  +'</div><div style="border-top:1px solid var(--border);padding-top:16px;"><h4 style="margin-bottom:10px;color:var(--primary);">📦 Manage Products</h4>'
+  +'<p style="font-size:0.78rem;color:var(--muted);margin-bottom:14px;background:#fff8e1;padding:10px;border-radius:8px;">📷 <b>To add a product photo:</b> Click the image box → choose photo from your phone/computer → photo updates instantly!</p>'
+  +products.map(function(p){
+    var opts=catList.map(function(c){return '<option value="'+c.v+'"'+(p.cat===c.v?' selected':'')+'>'+c.l+'</option>';}).join('');
+    return '<div class="a-row" id="ar_'+p.id+'">'
+      +'<div class="a-img-box" title="Click to upload photo">'
+      +(p.img?'<img src="'+p.img+'" alt="'+p.name+'"><input type="file" accept="image/*" onchange="aUpload('+p.id+',this)">':'<div class="a-emoji">'+p.emoji+'</div><div class="a-lbl">📷 Add Photo</div><input type="file" accept="image/*" onchange="aUpload('+p.id+',this)">')
+      +'</div>'
+      +'<div class="a-fields">'
+      +'<label class="fl">Product Name</label>'
+      +'<input type="text" id="an_'+p.id+'" value="'+p.name+'">'
+      +'<label class="fl">Unit</label>'
+      +'<input type="text" id="au_'+p.id+'" value="'+p.unit+'">'
+      +'<label class="fl">Category</label>'
+      +'<select id="ac_'+p.id+'">'+opts+'</select>'
+      +'<label class="fl">Sale Price (₹) | MRP (₹)</label>'
+      +'<div class="p-pair">'
+      +'<input type="number" id="as_'+p.id+'" value="'+p.sale+'" placeholder="Sale ₹">'
+      +'<input type="number" id="am_'+p.id+'" value="'+p.mrp+'" placeholder="MRP ₹">'
+      +'</div>'
+      +'</div>'
+      +'<button class="del-btn" onclick="delProduct('+p.id+')" title="Delete">🗑️</button>'
+      +'</div>';
+  }).join('')
+  +'<button class="a-add-btn" onclick="addProduct()">+ Add New Product</button>'
+  +'<button class="a-save-btn" onclick="saveAdmin()">💾 Save All Changes</button>'
+  +'<button class="a-save-btn" onclick="removeAllProducts()" style="background:#dc2626;color:white;margin-top:8px;">🗑️ Remove All Products</button>';
+}
+
+function updateCategoryLabel(catValue){
+  var input = document.getElementById('catLabel_'+catValue);
+  if(!input) return;
+  
+  var newLabel = input.value.trim();
+  if(!newLabel) return;
+  
+  var cat = catList.find(function(c){return c.v === catValue;});
+  if(cat){
+    cat.l = newLabel;
+    renderCategories();
+    render();
+    toast('✅ Category updated successfully!');
+  }
+}
+
+function renderCategories(){
+  var catRow = document.getElementById('catRow');
+  if(!catRow) return;
+  
+  catRow.innerHTML = '<button class="cat-btn active" onclick="filterCat(\'all\',this)">All Products</button>'
+    + catList.map(function(c){
+      return '<button class="cat-btn" onclick="filterCat(\''+c.v+'\',this)">'+c.l+'</button>';
+    }).join('');
+}
+
+function removeAllProducts(){
+  if(!confirm('⚠️ Are you sure you want to remove ALL products? This action cannot be undone!')) return;
+  
+  if(!confirm('🚨 Final confirmation: This will delete all products from your store. Continue?')) return;
+  
+  products = [];
+  buildAdmin();
+  render();
+  toast('🗑️ All products have been removed!');
+}
+
+function aUpload(id,input){
+  if(!input.files||!input.files[0])return;
+  var r=new FileReader();
+  r.onload=function(e){
+    var p=products.find(function(x){return x.id===id;});
+    if(p)p.img=e.target.result;
+    var box=input.closest('.a-img-box');
+    box.innerHTML='<img src="'+e.target.result+'" style="width:100%;height:100%;object-fit:cover;display:block;"><input type="file" accept="image/*" onchange="aUpload('+id+',this)" style="position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;">';
+    toast('📷 Photo saved for '+p.name+'!');
+  };
+  r.readAsDataURL(input.files[0]);
+}
+
+function addProduct(){
+  nextId++;
+  products.push({id:nextId,name:'New Product',unit:'1 kg',emoji:'📦',cat:'rice',sale:0,mrp:0,img:''});
+  buildAdmin();
+  document.getElementById('adminBody').scrollTop=99999;
+}
+
+function delProduct(id){
+  if(!confirm('Delete this product?'))return;
+  products=products.filter(function(p){return p.id!==id;});
+  buildAdmin();
+  toast('🗑️ Product deleted');
+}
+
+function saveAdmin(){
+  products.forEach(function(p){
+    function v(id){var el=document.getElementById(id);return el?el.value:null;}
+    if(v('an_'+p.id))p.name=v('an_'+p.id).trim()||p.name;
+    if(v('au_'+p.id))p.unit=v('au_'+p.id).trim()||p.unit;
+    if(v('ac_'+p.id))p.cat=v('ac_'+p.id);
+    if(v('as_'+p.id))p.sale=parseInt(v('as_'+p.id))||0;
+    if(v('am_'+p.id))p.mrp=parseInt(v('am_'+p.id))||0;
+  });
+  closeAdmin();render();
+  toast('✅ All changes saved successfully!');
+}
+
+function customizeStore(){
+  var newStoreName = prompt('Enter your store name:', 'Madhan Lakshmi Store');
+  if(newStoreName && newStoreName.trim()){
+    document.querySelector('.logo-text h1').textContent = newStoreName.trim();
+    document.querySelector('title').textContent = newStoreName.trim();
+  }
+  
+  var newPhone = prompt('Enter WhatsApp number:', '+91 63843 14350');
+  if(newPhone && newPhone.trim()){
+    var phone = newPhone.trim();
+    document.querySelector('.banner').innerHTML = '🎉 Order on WhatsApp! ' + phone + ' — Fast Delivery!';
+    document.querySelector('.hero-badge').textContent = '📱 ' + phone;
+    document.querySelector('.footer-wa').href = 'https://wa.me/' + phone.replace(/\D/g, '');
+    document.querySelector('.footer-wa').innerHTML = '<svg viewBox="0 0 24 24" fill="white" width="16" height="16"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.79.467 3.472 1.28 4.934L2 22l5.233-1.263A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18.182c-1.66 0-3.215-.446-4.547-1.222l-.326-.194-3.107.75.782-2.994-.212-.341A8.17 8.17 0 013.818 12c0-4.51 3.672-8.182 8.182-8.182 4.51 0 8.182 3.672 8.182 8.182 0 4.51-3.672 8.182-8.182 8.182z"/></svg> WhatsApp: ' + phone;
+    placeOrder = function(){
+      var items=Object.values(cart);
+      if(!items.length)return;
+      var total=items.reduce(function(s,i){return s+i.sale*i.qty;},0);
+      var msg='🛕 *' + (newStoreName.trim() || 'Madhan Lakshmi Store') + ' — New Order*\n\n';
+      items.forEach(function(i){msg+='• '+i.name+' ('+i.unit+') × '+i.qty+' = ₹'+(i.sale*i.qty)+'\n';});
+      msg+='\n💰 *Total: ₹'+total+'*\n\n📦 Please confirm my order. Thank you!';
+      window.open('https://wa.me/' + phone.replace(/\D/g, '') + '?text='+encodeURIComponent(msg),'_blank');
+    };
+  }
+  
+  toast('🎨 Store customization completed!');
+}
+
+render();
+</script>
+</body>
+</html>
